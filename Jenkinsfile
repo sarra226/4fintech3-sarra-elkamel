@@ -12,7 +12,7 @@ pipeline {
             }
         }
         stage('SonarQube') {
-            environment { SONAR_TOKEN = credentials('sonar-token') }
+            environment { SONAR_TOKEN = credentials('sousou') }
             steps {
                 dir('backend') {
                     sh 'mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.host.url=http://localhost:9000'
