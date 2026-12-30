@@ -36,6 +36,8 @@ services:
     image: grafana/grafana
     volumes:
       - ./monitoring/datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./monitoring/dashboards.yml:/etc/grafana/provisioning/dashboards/dashboards.yml:ro
+      - ./monitoring/dashboard.json:/etc/grafana/dashboards/dashboard.json:ro
       - grafana_data:/var/lib/grafana
     ports:
       - "3000:3000"
